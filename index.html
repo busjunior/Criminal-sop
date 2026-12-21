@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>《澳門刑事訴訟法典》訴訟程序分流流程圖</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#0f172a',
+              900: '#1e293b',
+              800: '#334155',
+              700: '#475569'
+            },
+            gold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              500: '#d97706',
+              600: '#b45309',
+              700: '#92400e'
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Global Mobile-First & Safe Area Optimizations */
+    html, body {
+      overflow-x: hidden;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .safe-pt {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    .safe-pb {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Interactive Flowchart Transitions */
+    .flow-node {
+      transition: opacity 0.25s ease, transform 0.2s ease, filter 0.2s ease;
+      cursor: pointer;
+    }
+    .flow-node:hover {
+      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.14));
+    }
+    .flow-edge {
+      transition: opacity 0.25s ease, stroke-width 0.2s ease;
+    }
+    .dimmed {
+      opacity: 0.18 !important;
+    }
+    .node-selected rect.node-card {
+      stroke-width: 2.8px !important;
+      filter: drop-shadow(0 0 8px rgba(217, 119, 6, 0.35));
+    }
+
+    /* Animated Return Dashed Path */
+    @keyframes dashMove {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .animate-dash {
+      animation: dashMove 1.2s linear infinite;
+    }
+
+    /* Mobile Bottom Sheet Animation */
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Print Optimization */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- ==================== Sticky Header ==================== -->
+  <header class="bg-navy-900 text-white shadow-md sticky top-0 z-30 border-b border-gold-500/40 safe-pt">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between pb-3 md:py-3.5 gap-2.5 md:gap-4">
+        <!-- Title & Emblem -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-gold-500 to-gold-700 flex items-center justify-center shadow-inner shrink-0">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4l3-7 3 7a3 3 0 01-6 0zm11 0l3-7 3 7a3 3 0 01-6 0zM4 7h16" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h1 class="font-serif text-base sm:text-xl font-bold tracking-wide text-white truncate">
+                《澳門刑事訴訟法典》分流流程圖
+              </h1>
+              <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5 truncate">
+                普通與特別訴訟程序 · 拘留與強制措施對照
+              </p>
+            </div>
+          </div>
+
+          <!-- Mobile Print Icon Button -->
+          <button
+            type="button"
+            id="btnPrintMobile"
+            title="列印或另存 PDF"
+            aria-label="列印"
+            class="md:hidden no-print shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-600/80 transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Tabs & Desktop Print Button -->
+        <div class="flex items-center gap-2 no-print w-full md:w-auto">
+          <nav class="grid grid-cols-2 md:flex w-full md:w-auto bg-navy-950/70 p-1 rounded-xl border border-slate-700 gap-1" aria-label="主要分頁">
+            <button
+              type="button"
+              id="tabBtnFlow"
+              data-tab="flow"
+              class="min-h-[40px] px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gold-600 text-white shadow-sm text-center"
+            >
+              1. 訴訟程序分流總覽
+            </button>
+            <button
+              type="button"
+              id="tabBtnMeasures"
+              data-tab="measures"
+              class="min-h-[40px] px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-navy-800 text-center"
+            >
+              2. 拘留與強制措施對照
+            </button>
+          </nav>
+
+          <button
+            type="button"
+            id="btnPrintDesktop"
+            title="列印或另存 PDF"
+            class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-medium border border-slate-600/80 transition-colors shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            列印
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Main Content ==================== -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5">
+
+    <!-- ==================== TAB 1: Flowchart Overview ==================== -->
+    <section id="tabFlow" class="space-y-4">
+      <!-- Filter Bar & Legend -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:px-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0 no-print">
+          <span class="text-xs font-semibold text-slate-500 mr-0.5 shrink-0 hidden sm:inline">篩選路徑：</span>
+          <button type="button" data-filter="all" class="filter-pill shrink-0 min-h-[38px] px-4 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-white shadow-sm transition-all">
+            全部顯示
+          </button>
+          <button type="button" data-filter="ordinary" class="filter-pill shrink-0 min-h-[38px] px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-all">
+            普通訴訟程序
+          </button>
+          <button type="button" data-filter="special" class="filter-pill shrink-0 min-h-[38px] px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition-all">
+            特別訴訟程序
+          </button>
+          <button type="button" data-filter="return" class="filter-pill shrink-0 min-h-[38px] px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 transition-all">
+            退回轉軌路徑
+          </button>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] sm:text-xs text-slate-600">
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-4 sm:w-5 h-0.5 bg-blue-600"></span>
+            <span>普通程序主線</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-4 sm:w-5 h-0.5 bg-amber-500"></span>
+            <span>特別程序分支</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="inline-block w-4 sm:w-5 border-t-2 border-dashed border-rose-500"></span>
+            <span>退回普通偵查</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout: Flowchart Canvas + Detail Panel -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+        <!-- Left: Responsive Flowchart Container -->
+        <div class="xl:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+              <span class="font-medium text-slate-700 md:hidden">垂直流程卡片（點擊查看法條詳情）</span>
+              <span class="font-medium text-slate-700 hidden md:inline">互動流程圖畫布（點擊任一節點查看法條詳情）</span>
+            </div>
+            <button type="button" id="btnResetSelection" class="text-navy-800 hover:text-gold-600 font-semibold transition-colors no-print px-2 py-1">
+              重置檢視
+            </button>
+          </div>
+
+          <!-- Mobile Vertical Card Flow (< 768px) -->
+          <div id="mobileFlowList" class="md:hidden p-3.5 space-y-2.5 bg-slate-50/70"></div>
+
+          <!-- Desktop / Tablet Interactive SVG Flowchart (>= 768px) -->
+          <div class="hidden md:block overflow-x-auto p-3 sm:p-4 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:20px_20px]">
+            <svg id="flowSvg" viewBox="0 0 980 860" class="w-full min-w-[780px] h-auto select-none">
+              <defs>
+                <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+                </marker>
+                <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                </marker>
+                <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+                </marker>
+                <marker id="arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                </marker>
+                <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+                </marker>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+                </marker>
+                <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+                </marker>
+                <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="130%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06" />
+                </filter>
+              </defs>
+
+              <!-- Background Zone Panels -->
+              <rect x="18" y="160" width="490" height="680" rx="16" fill="#eff6ff" fill-opacity="0.6" stroke="#bfdbfe" stroke-width="1" stroke-dasharray="4 4" />
+              <text x="36" y="186" font-size="12" font-weight="700" fill="#1d4ed8">普通訴訟程序（一般／嚴重／非現行犯案件）</text>
+
+              <rect x="530" y="160" width="432" height="515" rx="16" fill="#fffbeb" fill-opacity="0.6" stroke="#fde68a" stroke-width="1" stroke-dasharray="4 4" />
+              <text x="548" y="186" font-size="12" font-weight="700" fill="#b45309">特別訴訟程序（簡化流程 · 提高效率）</text>
+
+              <!-- Dynamic SVG Layers -->
+              <g id="edgesLayer"></g>
+              <g id="nodesLayer"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Mobile Backdrop for Bottom Sheet -->
+        <div id="detailBackdrop" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] z-40 xl:hidden"></div>
+
+        <!-- Right: Node Details Panel / Mobile Bottom Sheet -->
+        <aside id="detailPanel" class="hidden xl:flex xl:col-span-4 xl:sticky xl:top-24 bg-white rounded-t-2xl xl:rounded-2xl border border-slate-200 shadow-2xl xl:shadow-sm overflow-hidden flex-col fixed bottom-0 left-0 right-0 z-50 max-h-[82vh] xl:max-h-none xl:static xl:z-auto">
+          <div class="bg-navy-900 text-white px-4 sm:px-5 pt-2.5 pb-3.5 sm:py-4 border-b border-gold-500/40 shrink-0">
+            <div class="w-10 h-1 bg-slate-500/80 rounded-full mx-auto mb-2.5 xl:hidden"></div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span id="detailCategoryBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gold-500/20 text-gold-200 border border-gold-400/30">
+                    起點節點
+                  </span>
+                  <span id="detailArticle" class="text-xs font-mono text-slate-300">
+                    法典第 241–244 條
+                  </span>
+                </div>
+                <h2 id="detailTitle" class="font-serif text-base sm:text-lg font-bold tracking-wide text-white leading-snug">
+                  獲知犯罪消息 / 現行犯拘留
+                </h2>
+              </div>
+              <button
+                type="button"
+                id="btnCloseSheet"
+                aria-label="關閉詳情"
+                class="xl:hidden shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-600"
+              >
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 space-y-4 text-sm overflow-y-auto safe-pb">
+            <p id="detailSummary" class="text-slate-700 leading-relaxed"></p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-3">
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">主導機關</div>
+                <div id="detailAuthority" class="font-medium text-slate-800"></div>
+              </div>
+
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">法定期限</div>
+                <div id="detailDeadline" class="font-medium text-slate-800"></div>
+              </div>
+
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 sm:col-span-2 xl:col-span-1">
+                <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">適用條件與關鍵要點</div>
+                <div id="detailCondition" class="text-slate-700 leading-relaxed"></div>
+              </div>
+
+              <div id="detailTransitionBox" class="hidden bg-rose-50 rounded-xl p-3 border border-rose-200 sm:col-span-2 xl:col-span-1">
+                <div class="text-[11px] font-bold text-rose-700 uppercase tracking-wider mb-1">退回普通程序 / 轉軌說明</div>
+                <div id="detailTransition" class="text-rose-800 leading-relaxed text-xs sm:text-sm"></div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+              <span>《澳門刑事訴訟法典》實務整理</span>
+              <span>僅供學習與參考</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: Detention & Coercive Measures ==================== -->
+    <section id="tabMeasures" class="hidden space-y-5 sm:space-y-6">
+
+      <!-- Block 1: Detention Comparison -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-break-avoid">
+        <div class="px-4 sm:px-5 py-4 bg-navy-900 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-gold-500/40">
+          <div>
+            <h2 class="font-serif text-base sm:text-lg font-bold">一、拘留制度：現行犯與非現行犯</h2>
+            <p class="text-xs text-slate-300 mt-0.5">法典第 237 條至第 240 條 · 暫時性剝奪人身自由措施</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/20 text-gold-200 text-xs font-semibold border border-gold-400/30 w-fit">
+            最長不得超過 48 小時
+          </span>
+        </div>
+
+        <div class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Flagrante Delicto -->
+          <div class="rounded-xl border border-blue-200 bg-blue-50/50 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-navy-900 text-sm sm:text-base flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600 shrink-0"></span>
+                現行犯拘留（第 238–239 條）
+              </h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800">可處徒刑之罪</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              正在實施犯罪、剛剛實施完畢、正被追捕，或剛實施犯罪後被發現持有顯示剛參與犯罪之物件或跡象者。
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+              <li>• <strong>執行權限：</strong>司法當局或警察實體<strong>必須</strong>拘留；若現場無警察且無法及時召喚，<strong>任何市民</strong>均可拘留並即時交予警察。</li>
+              <li>• <strong>告訴罪（半公罪）：</strong>拘留能否維持，取決於告訴權人是否<strong>即時提出告訴</strong>。</li>
+              <li>• <strong>自訴罪（私罪）：</strong><strong>不得拘留</strong>，僅能認別行為人的身份資料。</li>
+            </ul>
+          </div>
+
+          <!-- Non-Flagrante Delicto -->
+          <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-navy-900 text-sm sm:text-base flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                非現行犯拘留（第 240 條）
+              </h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">三種審批途徑</span>
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm text-slate-700">
+              <div class="bg-white rounded-lg p-2.5 border border-amber-200/80">
+                <strong>1. 法官命令：</strong>由預審法官或審判法官簽發拘留命令狀。
+              </div>
+              <div class="bg-white rounded-lg p-2.5 border border-amber-200/80">
+                <strong>2. 檢察院命令：</strong>偵查階段且屬可採用羈押之情況下簽發命令狀。
+              </div>
+              <div class="bg-rose-50 rounded-lg p-2.5 border border-rose-200">
+                <strong class="text-rose-800">3. 警察無命令狀緊急拘留三要件（須同時滿足）：</strong>
+                <div class="mt-1.5 grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs text-rose-900">
+                  <span class="bg-white px-2 py-1 rounded border border-rose-200">① 屬可羈押犯罪</span>
+                  <span class="bg-white px-2 py-1 rounded border border-rose-200">② 有理由擔心逃走</span>
+                  <span class="bg-white px-2 py-1 rounded border border-rose-200">③ 無法及時請示司法當局</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 2: 6 Coercive Measures Ladder -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-break-avoid">
+        <div class="px-4 sm:px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-base sm:text-lg font-bold text-navy-900">二、六類強制措施刑幅階梯（第 181–193 條）</h2>
+            <p class="text-xs text-slate-500 mt-0.5">點擊卡片可展開或收合詳細適用條件、審批機關與違反後果</p>
+          </div>
+          <span class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full w-fit">
+            合法性 · 適當及適度原則
+          </span>
+        </div>
+        <div id="measuresGrid" class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- Block 3: Preventive Detention Max Duration Timeline -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-break-avoid">
+        <div class="px-4 sm:px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-base sm:text-lg font-bold text-navy-900">三、羈押最長法定存續期限對比（第 199 條）</h2>
+            <p class="text-xs text-slate-500 mt-0.5">期滿未推動下一訴訟階段者必須立即釋放；羈押期間至少每 3 個月複查一次</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span>一般案件</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span>特定重罪（第 193 條）</span>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-5">
+          <!-- Stage 1 -->
+          <div>
+            <div class="flex items-baseline justify-between gap-2 mb-1.5">
+              <span class="text-sm font-bold text-navy-900">① 未提出控訴（偵查階段）</span>
+              <span class="text-[11px] text-slate-500">上限 6 / 8 個月</span>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-16 text-[11px] sm:text-xs text-slate-600 shrink-0">一般案件</span>
+                <div class="flex-1 bg-slate-100 rounded-full h-6 overflow-hidden flex items-center">
+                  <div class="bg-blue-600 h-full rounded-full" style="width: 16.67%;"></div>
+                  <span class="ml-2 text-xs font-bold text-blue-700 whitespace-nowrap">6 個月</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-16 text-[11px] sm:text-xs text-slate-600 shrink-0">特定重罪</span>
+                <div class="flex-1 bg-slate-100 rounded-full h-6 overflow-hidden flex items-center">
+                  <div class="bg-rose-600 h-full rounded-full" style="width: 22.22%;"></div>
+                  <span class="ml-2 text-xs font-bold text-rose-700 whitespace-nowrap">8 個月</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div>
+            <div class="flex items-baseline justify-between gap-2 mb-1.5">
+              <span class="text-sm font-bold text-navy-900">② 已進行預審但未作出起訴批示</span>
+              <span class="text-[11px] text-slate-500">上限 10 / 12 個月</span>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-16 text-[11px] sm:text-xs text-slate-600 shrink-0">一般案件</span>
+                <div class="flex-1 bg-slate-100 rounded-full h-6 overflow-hidden flex items-center">
+                  <div class="bg-blue-600 h-full rounded-full" style="width: 27.78%;"></div>
+                  <span class="ml-2 text-xs font-bold text-blue-700 whitespace-nowrap">10 個月</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-16 text-[11px] sm:text-xs text-slate-600 shrink-0">特定重罪</span>
+                <div class="flex-1 bg-slate-100 rounded-full h-6 overflow-hidden flex items-center">
+                  <div class="bg-rose-600 h-full rounded-full" style="width: 33.33%;"></div>
+                  <span class="ml-2 text-xs font-bold text-rose-700 whitespace-nowrap">1 年 (12 個月)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div>
+            <div class="flex items-baseline justify-between gap-2 mb-1.5">
+              <span class="text-sm font-bold text-navy-900">③ 第一審未作出判刑</span>
+              <span class="text-[11px] text-slate-500">上限 18 個月 / 2 年</span>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-16 text-[11px] sm:text-xs text-slate-600 shrink-0">一般案件</span>
+                <div class="flex-1 bg-slate-100 rounded-full h-6 overflow-hidden flex items-center">
+                  <div class="bg-blue-600 h-full rounded-full flex items-center justify-end pr-2.5 text-xs font-bold text-white whitespace-nowrap" style="width: 50%;">18 個月</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-16 text-[11px] sm:text-xs text-slate-600 shrink-0">特定重罪</span>
+                <div class="flex-1 bg-slate-100 rounded-full h-6 overflow-hidden flex items-center">
+                  <div class="bg-rose-600 h-full rounded-full flex items-center justify-end pr-2.5 text-xs font-bold text-white whitespace-nowrap" style="width: 66.67%;">2 年</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div>
+            <div class="flex items-baseline justify-between gap-2 mb-1.5">
+              <span class="text-sm font-bold text-navy-900">④ 未有確定判刑（含上訴）</span>
+              <span class="text-[11px] text-slate-500">上限 2 / 3 年</span>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-16 text-[11px] sm:text-xs text-slate-600 shrink-0">一般案件</span>
+                <div class="flex-1 bg-slate-100 rounded-full h-6 overflow-hidden flex items-center">
+                  <div class="bg-blue-600 h-full rounded-full flex items-center justify-end pr-2.5 text-xs font-bold text-white whitespace-nowrap" style="width: 66.67%;">2 年</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-16 text-[11px] sm:text-xs text-slate-600 shrink-0">特定重罪</span>
+                <div class="flex-1 bg-slate-100 rounded-full h-6 overflow-hidden flex items-center">
+                  <div class="bg-rose-600 h-full rounded-full flex items-center justify-end pr-2.5 text-xs font-bold text-white whitespace-nowrap" style="width: 100%;">3 年</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="mt-auto py-4 px-4 border-t border-slate-200 bg-white text-center text-[11px] sm:text-xs text-slate-500 safe-pb">
+    本網頁依《澳門刑事訴訟法典》架構整理，僅作法律學習與視覺化參考；具體案件請以澳門特別行政區現行法例及司法機關裁定為準。
+  </footer>
+
+  <!-- ==================== Clean, Self-Contained JavaScript ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- 1. Flowchart Data ----------
+      const FLOW_NODES = [
+        {
+          id: 'start',
+          x: 345, y: 20, w: 290, h: 48,
+          title: '獲知犯罪消息 / 現行犯拘留',
+          sub: '警察機關移送筆錄或報案',
+          group: 'core',
+          badge: '起點節點',
+          article: '法典第 241–244 條',
+          authority: '檢察院、司法警察局、治安警察局等警察實體',
+          deadline: '如屬拘留，最長 48 小時內須移交司法機關',
+          condition: '依犯罪性質（公罪、半公罪／告訴罪、私罪／自訴罪）決定是否必須經被害人告訴或自訴方可展開追訴。',
+          summary: '刑事訴訟通常由司法當局或警察實體獲知犯罪消息，或在現行犯情況下直接進行拘留而開啟。'
+        },
+        {
+          id: 'check',
+          x: 320, y: 92, w: 340, h: 48,
+          title: '分流審查',
+          sub: '刑幅 · 現行犯 · 年齡 · 證據清晰度 · 違法性質',
+          group: 'core',
+          badge: '分流判斷',
+          article: '法典第 245 / 362 / 372-A / 373 / 380 條',
+          authority: '檢察院（初步審查） / 警察機關移送',
+          deadline: '獲知消息或拘留後即時評估',
+          condition: '依據法定最高刑幅、是否現行犯被拘留、嫌犯是否滿 18 歲、證據是否簡單明顯，以及是否屬輕微違反，分流至普通或特別程序。',
+          summary: '決定案件進入「普通訴訟程序」或四種「特別訴訟程序」之一的核心分流關卡。'
+        },
+        {
+          id: 'ord_inq',
+          x: 155, y: 210, w: 220, h: 64,
+          title: '偵查階段',
+          sub: '檢察院主導｜有羈押6月／無羈押8月',
+          group: 'ordinary',
+          badge: '普通程序 · 偵查',
+          article: '法典第 245 條起',
+          authority: '檢察院（可授權司警 / 治安警協助調查）',
+          deadline: '有羈押：6 個月｜無羈押：8 個月（重罪可延長）',
+          condition: '所有不符特別程序條件之案件，或由特別程序退回之案件，均須經偵查以確定犯罪事實及行為人。',
+          summary: '普通訴訟程序首個核心階段，負責收集證據、訊問嫌犯與證人，並決定歸檔、暫時中止或提出控訴。'
+        },
+        {
+          id: 'ord_arc',
+          x: 34, y: 315, w: 136, h: 58,
+          title: '歸檔',
+          sub: '跡象不足 / 未犯罪',
+          group: 'ordinary',
+          badge: '偵查終結 · 歸檔',
+          article: '法典第 259 條',
+          authority: '檢察院',
+          deadline: '輔助人可於獲通知後 20 日內聲請預審',
+          condition: '證明未發生犯罪、嫌犯非犯罪行為人、法律上不予追訴，或未收集到足夠跡象等情況。',
+          summary: '檢察院認為不足以提出控訴時作出歸檔批示；輔助人不服決定時可在限期內聲請預審。'
+        },
+        {
+          id: 'ord_sus',
+          x: 34, y: 392, w: 136, h: 58,
+          title: '暫時中止訴訟',
+          sub: '≤3年｜最長2年',
+          group: 'ordinary',
+          badge: '偵查終結 · 暫緩',
+          article: '法典第 263 條',
+          authority: '檢察院提出＋預審法官認可',
+          deadline: '中止期限最長 2 年',
+          condition: '最高刑不超逾 3 年徒刑、嫌犯無同類前科、嫌犯及輔助人同意，並由法官認可及施加指定義務。',
+          summary: '給予初犯及輕微案件嫌犯改過機會，若履行完畢義務且未再犯罪，訴訟程序即歸檔結案。'
+        },
+        {
+          id: 'ord_chg',
+          x: 195, y: 315, w: 220, h: 58,
+          title: '提出控訴 / 自訴',
+          sub: '檢察院(第265條) · 輔助人(第267條)',
+          group: 'ordinary',
+          badge: '普通程序 · 控訴',
+          article: '法典第 265 / 267 條',
+          authority: '檢察院（公罪/半公罪）｜輔助人（私罪/自訴罪）',
+          deadline: '通知後 20 日內可聲請預審',
+          condition: '偵查取得充分跡象顯示發生犯罪且能確定行為人時，提出控訴或通知輔助人提出自訴。',
+          summary: '控訴書界定了審判對象的事實與法律依據，隨後案件可應聲請進入預審或直接排期審判。'
+        },
+        {
+          id: 'ord_pre_check',
+          x: 195, y: 405, w: 220, h: 50,
+          title: '是否聲請預審？',
+          sub: '獲通知後 20 日內',
+          group: 'ordinary',
+          badge: '普通程序 · 過濾',
+          article: '法典第 268 條起',
+          authority: '嫌犯（針對控訴/自訴）或輔助人（針對歸檔）',
+          deadline: '獲通知後 20 日內提出',
+          condition: '屬非強制性程序。若無人提出聲請，案件直接送交初級法院排期審判。',
+          summary: '讓訴訟參與人有機會要求預審法官審查檢察院的控訴或歸檔決定是否合理。'
+        },
+        {
+          id: 'ord_pre',
+          x: 195, y: 486, w: 205, h: 58,
+          title: '預審階段',
+          sub: '預審法官 / 刑事起訴法庭',
+          group: 'ordinary',
+          badge: '普通程序 · 預審',
+          article: '法典第 268 條起',
+          authority: '預審法官（刑事起訴法庭）',
+          deadline: '有羈押案件受第 199 條羈押上限約束',
+          condition: '透過補充調查及預審辯論，審查是否應將嫌犯交付法院審判（非強制性）。',
+          summary: '預審結束後，法官作出「起訴批示」（移送審判）或「不起訴批示」（結案）。'
+        },
+        {
+          id: 'ord_dis',
+          x: 34, y: 486, w: 136, h: 58,
+          title: '不起訴批示',
+          sub: '預審結案',
+          group: 'ordinary',
+          badge: '預審終結 · 結案',
+          article: '法典第 289 條',
+          authority: '預審法官',
+          deadline: '作出批示後通知各方',
+          condition: '預審法官認為未取得足以令嫌犯在審判中受罰之跡象，作出不起訴決定。',
+          summary: '案件在預審階段終結，不再移送法院進行審判聽證。'
+        },
+        {
+          id: 'ord_single',
+          x: 155, y: 585, w: 165, h: 60,
+          title: '獨任庭審判',
+          sub: '≤3年徒刑或僅罰金',
+          group: 'ordinary',
+          badge: '審判階段 · 獨任庭',
+          article: '法典第 292 條起',
+          authority: '初級法院獨任庭',
+          deadline: '宣判後 20 日內可上訴',
+          condition: '法定最高刑不超逾 3 年徒刑，或僅科處罰金之案件。',
+          summary: '由一名法官主持公開審判聽證、調查證據並作出第一審判決。'
+        },
+        {
+          id: 'ord_panel',
+          x: 332, y: 585, w: 165, h: 60,
+          title: '合議庭審判',
+          sub: '＞3年或數罪併罰逾3年',
+          group: 'ordinary',
+          badge: '審判階段 · 合議庭',
+          article: '法典第 292 條起',
+          authority: '初級法院合議庭',
+          deadline: '宣判後 20 日內可上訴',
+          condition: '法定最高刑超逾 3 年徒刑，或數罪併罰最高刑超逾 3 年徒刑之嚴重案件。',
+          summary: '由三名法官組成合議庭進行審理與評議，確保重罪案件的審判謹慎性。'
+        },
+        {
+          id: 'ord_app',
+          x: 195, y: 682, w: 230, h: 58,
+          title: '上訴階段',
+          sub: '20日內 → 中級 / 終審法院',
+          group: 'ordinary',
+          badge: '救濟階段 · 上訴',
+          article: '法典第 389 條起',
+          authority: '中級法院 / 終審法院',
+          deadline: '宣判或通知後 20 日內提起',
+          condition: '不服第一審判決之控辯雙方均可依法提起上訴，特定情況可至終審法院。',
+          summary: '對原審法院的事實認定或法律適用提出異議，尋求上級法院撤銷或改判。'
+        },
+        {
+          id: 'ord_exe',
+          x: 380, y: 772, w: 260, h: 54,
+          title: '判決確定與執行',
+          sub: '服刑 / 繳納罰金或轉監禁',
+          group: 'core',
+          badge: '終局階段 · 執行',
+          article: '法典第 449 條起',
+          authority: '司法當局、監獄、相關執行部門',
+          deadline: '判決轉為確定後立即執行',
+          condition: '逾期未上訴或上訴裁判已定案，即移送執行徒刑、保安處分或催繳罰金。',
+          summary: '刑事訴訟程序的最終階段；若嫌犯不履行罰金，依法須轉換為監禁。'
+        },
+        {
+          id: 'sp_sum',
+          x: 565, y: 210, w: 365, h: 86,
+          title: '簡易訴訟程序',
+          sub: '≤3年、現行犯拘留、≥18歲｜獨任庭 48 小時內(可延至30日)',
+          group: 'special',
+          colorTheme: 'amber',
+          badge: '特別程序 · 簡易',
+          article: '法典第 362 條起',
+          authority: '檢察院直接移送 → 初級法院獨任庭',
+          deadline: '拘留後 48 小時內開庭；特殊情況可延至 30 日內',
+          condition: '同時符合：① 最高刑不超逾 3 年徒刑；② 現行犯被拘留；③ 犯罪時已滿 18 歲。',
+          transition: '若不符條件，或 30 日內未能開庭完成搜證，必須退回普通訴訟程序偵查。',
+          summary: '針對證據即時明確的現行犯輕罪案件而設的快速審判程序。'
+        },
+        {
+          id: 'sp_abb',
+          x: 565, y: 324, w: 365, h: 86,
+          title: '簡捷訴訟程序',
+          sub: '≤3年或僅罰金、證據簡單明顯(如書證)｜獨任庭，省去預審',
+          group: 'special',
+          colorTheme: 'emerald',
+          badge: '特別程序 · 簡捷',
+          article: '法典第 372-A 條起',
+          authority: '檢察院直接提交 → 初級法院獨任庭',
+          deadline: '控訴後省去預審，法院迅速排期聽證',
+          condition: '最高刑不超逾 3 年徒刑或僅科罰金，且存在簡單及明顯之證據（如書證、物證）。',
+          transition: '若法官認為證據複雜、不符條件，須退回普通訴訟程序偵查。',
+          summary: '作為簡易程序的補充，讓證據簡單明顯的案件跳過預審，直接進入獨任庭審理。'
+        },
+        {
+          id: 'sp_most',
+          x: 565, y: 438, w: 365, h: 86,
+          title: '最簡易訴訟程序',
+          sub: '≤2年或僅罰金、非自訴、非剝奪自由處分｜不得上訴',
+          group: 'special',
+          colorTheme: 'purple',
+          badge: '特別程序 · 最簡易',
+          article: '法典第 373 條起',
+          authority: '檢察院聲請 → 預審法官裁決',
+          deadline: '在場各方（檢察院、嫌犯及辯護人）須一致同意',
+          condition: '最高刑不超逾 2 年徒刑或僅科罰金、非自訴，且建議僅科處罰金或非剝奪自由保安處分。',
+          transition: '只要任何一方反對或預審法官駁回聲請，必須退回普通訴訟程序偵查。',
+          summary: '經各方一致同意後，由預審法官作出具判決效力且不得上訴的批示結案。'
+        },
+        {
+          id: 'sp_con',
+          x: 565, y: 552, w: 365, h: 86,
+          title: '輕微違反訴訟程序',
+          sub: '法定輕微違反｜獨任庭，開庭前可自願繳最低罰金結案',
+          group: 'special',
+          colorTheme: 'teal',
+          badge: '特別程序 · 輕微違反',
+          article: '法典第 380 條起',
+          authority: '初級法院獨任庭（警務／行政當局移送實況筆錄）',
+          deadline: '聽證開始前可自願繳納最低額罰金及訴訟費',
+          condition: '專為審理澳門法律定性為「輕微違反」之行為而設。',
+          summary: '流程高度簡化，嫌犯若於開庭前自願繳清最低罰金即可直接結案。'
+        }
+      ];
+
+      const FLOW_EDGES = [
+        { from: 'start', to: 'check', d: 'M 490 68 L 490 92', color: '#475569', marker: 'arrow-slate', group: 'core' },
+        { from: 'check', to: 'ord_inq', d: 'M 380 140 L 265 210', color: '#2563eb', marker: 'arrow-blue', group: 'ordinary' },
+        { from: 'check', to: 'sp_sum', d: 'M 600 140 L 745 210', color: '#d97706', marker: 'arrow-amber', group: 'special' },
+        { from: 'check', to: 'sp_abb', d: 'M 630 140 L 630 155 Q 948 155 948 367 L 930 367', color: '#059669', marker: 'arrow-emerald', group: 'special' },
+        { from: 'check', to: 'sp_most', d: 'M 650 130 Q 958 130 958 481 L 930 481', color: '#7c3aed', marker: 'arrow-purple', group: 'special' },
+        { from: 'check', to: 'sp_con', d: 'M 660 116 Q 968 116 968 595 L 930 595', color: '#0d9488', marker: 'arrow-teal', group: 'special' },
+
+        { from: 'ord_inq', to: 'ord_arc', d: 'M 190 274 L 102 315', color: '#2563eb', marker: 'arrow-blue', group: 'ordinary' },
+        { from: 'ord_inq', to: 'ord_sus', d: 'M 155 245 Q 18 245 18 421 L 34 421', color: '#2563eb', marker: 'arrow-blue', group: 'ordinary' },
+        { from: 'ord_inq', to: 'ord_chg', d: 'M 305 274 L 305 315', color: '#2563eb', marker: 'arrow-blue', group: 'ordinary' },
+        { from: 'ord_arc', to: 'ord_pre_check', d: 'M 170 344 L 185 344 L 185 430 L 195 430', color: '#64748b', marker: 'arrow-slate', group: 'ordinary', label: '20日內', lx: 185, ly: 390 },
+        { from: 'ord_chg', to: 'ord_pre_check', d: 'M 305 373 L 305 405', color: '#2563eb', marker: 'arrow-blue', group: 'ordinary' },
+        { from: 'ord_pre_check', to: 'ord_pre', d: 'M 300 455 L 300 486', color: '#2563eb', marker: 'arrow-blue', group: 'ordinary', label: '聲請', lx: 318, ly: 472 },
+        { from: 'ord_pre_check', to: 'ord_panel', d: 'M 415 430 L 455 430 L 455 585', color: '#2563eb', marker: 'arrow-blue', group: 'ordinary', label: '無聲請', lx: 468, ly: 505 },
+        { from: 'ord_pre', to: 'ord_dis', d: 'M 195 515 L 170 515', color: '#64748b', marker: 'arrow-slate', group: 'ordinary' },
+        { from: 'ord_pre', to: 'ord_single', d: 'M 255 544 L 238 585', color: '#2563eb', marker: 'arrow-blue', group: 'ordinary' },
+        { from: 'ord_pre', to: 'ord_panel', d: 'M 340 544 L 385 585', color: '#2563eb', marker: 'arrow-blue', group: 'ordinary' },
+        { from: 'ord_single', to: 'ord_app', d: 'M 238 645 L 275 682', color: '#2563eb', marker: 'arrow-blue', group: 'ordinary' },
+        { from: 'ord_panel', to: 'ord_app', d: 'M 414 645 L 345 682', color: '#2563eb', marker: 'arrow-blue', group: 'ordinary' },
+        { from: 'ord_app', to: 'ord_exe', d: 'M 310 740 L 310 799 L 380 799', color: '#2563eb', marker: 'arrow-blue', group: 'ordinary' },
+
+        { from: 'sp_sum', to: 'ord_app', d: 'M 565 253 L 542 253 L 542 711 L 425 711', color: '#d97706', marker: 'arrow-amber', group: 'special' },
+        { from: 'sp_abb', to: 'ord_single', d: 'M 565 367 L 520 367 L 520 660 L 238 660 L 238 645', color: '#059669', marker: 'arrow-emerald', group: 'special' },
+        { from: 'sp_most', to: 'ord_exe', d: 'M 745 524 L 745 540 L 948 540 L 948 799 L 640 799', color: '#7c3aed', marker: 'arrow-purple', group: 'special' },
+        { from: 'sp_con', to: 'ord_exe', d: 'M 745 638 L 745 799 L 640 799', color: '#0d9488', marker: 'arrow-teal', group: 'special' },
+
+        { from: 'sp_sum', to: 'ord_inq', d: 'M 565 232 L 375 232', color: '#e11d48', marker: 'arrow-rose', group: 'return', dashed: true, label: '不符條件/逾30日', lx: 470, ly: 223 },
+        { from: 'sp_abb', to: 'ord_inq', d: 'M 565 346 L 495 346 L 495 250 L 375 250', color: '#e11d48', marker: 'arrow-rose', group: 'return', dashed: true, label: '證據複雜', lx: 495, ly: 300 },
+        { from: 'sp_most', to: 'ord_inq', d: 'M 565 460 L 508 460 L 508 264 L 375 264', color: '#e11d48', marker: 'arrow-rose', group: 'return', dashed: true, label: '反對/駁回', lx: 508, ly: 412 }
+      ];
+
+      // ---------- 2. Coercive Measures Data ----------
+      const COERCIVE_MEASURES = [
+        {
+          level: 1,
+          name: '身份資料及居所之書錄',
+          article: '第 181 條',
+          threshold: '任何繼續進行之刑事案件',
+          authority: '檢察院或法官（司法當局）',
+          content: '記錄身份與住址；接獲通知須到場；未經通知不得遷居或離開居所超逾 5 日。',
+          consequence: '屬基礎措施；違反義務時，法官可加處「提供擔保」。',
+          border: 'border-slate-200', bg: 'bg-slate-50', badge: 'bg-slate-200 text-slate-800'
+        },
+        {
+          level: 2,
+          name: '提供擔保',
+          article: '第 182 條',
+          threshold: '可處以「徒刑」之犯罪',
+          authority: '法官',
+          content: '以現金存款、抵押或銀行保證等方式提供保證金，確保履行訴訟義務。',
+          consequence: '金額考量犯罪嚴重性及嫌犯經濟狀況；違反義務將充公保金。',
+          border: 'border-blue-200', bg: 'bg-blue-50/50', badge: 'bg-blue-100 text-blue-800'
+        },
+        {
+          level: 3,
+          name: '定期報到',
+          article: '第 183 條',
+          threshold: '最高刑 超逾 6 個月徒刑',
+          authority: '法官',
+          content: '按指定日期與時間，向司法當局或刑事警察機關報到。',
+          consequence: '須顧及嫌犯職業需要及居住地點；違反可轉用更重強制措施。',
+          border: 'border-teal-200', bg: 'bg-teal-50/50', badge: 'bg-teal-100 text-teal-800'
+        },
+        {
+          level: 4,
+          name: '禁止離境及接觸',
+          article: '第 184 條',
+          threshold: '故意犯罪，最高刑 超逾 1 年徒刑',
+          authority: '法官',
+          content: '禁止離開澳門（交出證件保管並通知出入境）、禁止接觸特定人士或前往特定場所。',
+          consequence: '須具強烈犯罪跡象；緊急時可口頭聲請批准並記錄在卷宗內。',
+          border: 'border-amber-200', bg: 'bg-amber-50/50', badge: 'bg-amber-100 text-amber-800'
+        },
+        {
+          level: 5,
+          name: '中止執行職務 / 權利',
+          article: '第 185 條',
+          threshold: '最高刑 超逾 2 年徒刑',
+          authority: '法官',
+          content: '中止公職、須獲許可之職業，或中止親權、監護權、管理財產權等。',
+          consequence: '須通知主管當局；且該禁止可能屬最終判決所附帶之效果。',
+          border: 'border-orange-200', bg: 'bg-orange-50/50', badge: 'bg-orange-100 text-orange-800'
+        },
+        {
+          level: 6,
+          name: '羈押（最後手段）',
+          article: '第 186 / 193 條',
+          threshold: '故意犯罪，最高刑 超逾 3 年徒刑（特定重罪＞8年）',
+          authority: '法官',
+          content: '剝奪人身自由並關押於監獄。僅在其他非剝奪自由措施明顯不足時方得採用。',
+          consequence: '至少每 3 個月複查一次；超逾第 199 條法定存續期限須立即釋放。',
+          border: 'border-rose-300', bg: 'bg-rose-50/60', badge: 'bg-rose-100 text-rose-800'
+        }
+      ];
+
+      // ---------- 3. State ----------
+      let currentFilter = 'all';
+      let selectedNodeId = 'start';
+
+      // ---------- 4. Helper Functions ----------
+      function getNodeColors(node) {
+        if (node.group === 'core') {
+          return { fill: '#1e293b', stroke: '#d97706', title: '#ffffff', sub: '#e2e8f0' };
+        }
+        if (node.group === 'ordinary') {
+          return { fill: '#ffffff', stroke: '#2563eb', title: '#0f172a', sub: '#475569' };
+        }
+        switch (node.colorTheme) {
+          case 'amber': return { fill: '#fffbeb', stroke: '#d97706', title: '#78350f', sub: '#92400e' };
+          case 'emerald': return { fill: '#ecfdf5', stroke: '#059669', title: '#064e3b', sub: '#047857' };
+          case 'purple': return { fill: '#f5f3ff', stroke: '#7c3aed', title: '#4c1d95', sub: '#6d28d9' };
+          case 'teal': return { fill: '#f0fdfa', stroke: '#0d9488', title: '#134e4a', sub: '#0f766e' };
+          default: return { fill: '#ffffff', stroke: '#64748b', title: '#0f172a', sub: '#475569' };
+        }
+      }
+
+      // ---------- 5. Render Desktop SVG Flowchart ----------
+      function renderFlowchart() {
+        const edgesLayer = document.getElementById('edgesLayer');
+        const nodesLayer = document.getElementById('nodesLayer');
+        if (!edgesLayer || !nodesLayer) return;
+
+        edgesLayer.innerHTML = '';
+        nodesLayer.innerHTML = '';
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+
+        FLOW_EDGES.forEach(function (edge) {
+          const g = document.createElementNS(svgNS, 'g');
+          g.setAttribute('class', 'flow-edge');
+          g.dataset.from = edge.from;
+          g.dataset.to = edge.to;
+          g.dataset.group = edge.group;
+
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', edge.d);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', edge.color);
+          path.setAttribute('stroke-width', edge.dashed ? '2' : '1.8');
+          path.setAttribute('marker-end', 'url(#' + edge.marker + ')');
+          if (edge.dashed) {
+            path.setAttribute('stroke-dasharray', '6 4');
+            path.classList.add('animate-dash');
+          }
+          g.appendChild(path);
+
+          if (edge.label) {
+            const text = document.createElementNS(svgNS, 'text');
+            text.setAttribute('x', edge.lx);
+            text.setAttribute('y', edge.ly);
+            text.setAttribute('text-anchor', 'middle');
+            text.setAttribute('font-size', '10.5');
+            text.setAttribute('font-weight', '600');
+            text.setAttribute('fill', edge.dashed ? '#be123c' : '#475569');
+            text.setAttribute('paint-order', 'stroke');
+            text.setAttribute('stroke', '#ffffff');
+            text.setAttribute('stroke-width', '3.5');
+            text.textContent = edge.label;
+            g.appendChild(text);
+          }
+
+          edgesLayer.appendChild(g);
+        });
+
+        FLOW_NODES.forEach(function (node) {
+          const colors = getNodeColors(node);
+          const g = document.createElementNS(svgNS, 'g');
+          g.setAttribute('class', 'flow-node');
+          g.dataset.id = node.id;
+          g.dataset.group = node.group;
+          g.addEventListener('click', function () {
+            selectNode(node.id, true);
+          });
+
+          const rect = document.createElementNS(svgNS, 'rect');
+          rect.setAttribute('class', 'node-card');
+          rect.setAttribute('x', node.x);
+          rect.setAttribute('y', node.y);
+          rect.setAttribute('width', node.w);
+          rect.setAttribute('height', node.h);
+          rect.setAttribute('rx', '12');
+          rect.setAttribute('fill', colors.fill);
+          rect.setAttribute('stroke', colors.stroke);
+          rect.setAttribute('stroke-width', '1.6');
+          rect.setAttribute('filter', 'url(#cardShadow)');
+          g.appendChild(rect);
+
+          const title = document.createElementNS(svgNS, 'text');
+          title.setAttribute('x', node.x + node.w / 2);
+          title.setAttribute('y', node.y + (node.h > 70 ? 32 : 24));
+          title.setAttribute('text-anchor', 'middle');
+          title.setAttribute('font-size', '13');
+          title.setAttribute('font-weight', '700');
+          title.setAttribute('fill', colors.title);
+          title.textContent = node.title;
+          g.appendChild(title);
+
+          const sub = document.createElementNS(svgNS, 'text');
+          sub.setAttribute('x', node.x + node.w / 2);
+          sub.setAttribute('y', node.y + (node.h > 70 ? 54 : 42));
+          sub.setAttribute('text-anchor', 'middle');
+          sub.setAttribute('font-size', '10.5');
+          sub.setAttribute('fill', colors.sub);
+          sub.textContent = node.sub;
+          g.appendChild(sub);
+
+          nodesLayer.appendChild(g);
+        });
+
+        applyVisualState();
+      }
+
+      // ---------- 6. Render Mobile Vertical Card Flow ----------
+      function renderMobileFlowList() {
+        const container = document.getElementById('mobileFlowList');
+        if (!container) return;
+
+        const filtered = FLOW_NODES.filter(function (node) {
+          if (currentFilter === 'all') return true;
+          if (currentFilter === 'ordinary') return node.group === 'ordinary' || node.group === 'core';
+          if (currentFilter === 'special') return node.group === 'special' || node.group === 'core';
+          if (currentFilter === 'return') return ['ord_inq', 'sp_sum', 'sp_abb', 'sp_most'].includes(node.id);
+          return true;
+        });
+
+        const badgeMap = {
+          core: 'bg-navy-900 text-gold-200',
+          ordinary: 'bg-blue-100 text-blue-800',
+          special: 'bg-amber-100 text-amber-800'
+        };
+        const borderMap = {
+          core: 'border-gold-500/60',
+          ordinary: 'border-blue-300',
+          special: 'border-amber-300'
+        };
+
+        container.innerHTML = '';
+
+        filtered.forEach(function (node, idx) {
+          const isSelected = node.id === selectedNodeId;
+          const wrap = document.createElement('div');
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left bg-white rounded-xl border p-3.5 shadow-sm transition-all flex flex-col gap-1.5 ' +
+            (isSelected ? 'ring-2 ring-gold-500 border-gold-500' : (borderMap[node.group] || 'border-slate-200'));
+
+          btn.innerHTML =
+            '<div class="flex items-center justify-between gap-2 w-full">' +
+              '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-bold ' + (badgeMap[node.group] || 'bg-slate-100 text-slate-700') + '">' + node.badge + '</span>' +
+              '<span class="text-[11px] font-mono text-slate-400 shrink-0">' + node.article + '</span>' +
+            '</div>' +
+            '<div class="font-bold text-navy-900 text-sm leading-snug">' + node.title + '</div>' +
+            '<div class="text-xs text-slate-600 leading-relaxed">' + node.sub + '</div>' +
+            (node.transition
+              ? '<div class="mt-1 text-[11px] text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2 py-1">↩ ' + node.transition + '</div>'
+              : '');
+
+          btn.addEventListener('click', function () {
+            selectNode(node.id, true);
+          });
+
+          wrap.appendChild(btn);
+
+          if (idx < filtered.length - 1) {
+            const connector = document.createElement('div');
+            connector.className = 'flex justify-center py-1';
+            connector.innerHTML = '<div class="w-0.5 h-3 bg-slate-300 rounded-full"></div>';
+            wrap.appendChild(connector);
+          }
+
+          container.appendChild(wrap);
+        });
+      }
+
+      // ---------- 7. Apply Highlight / Filter Visuals ----------
+      function applyVisualState() {
+        const nodes = document.querySelectorAll('.flow-node');
+        const edges = document.querySelectorAll('.flow-edge');
+
+        nodes.forEach(function (n) {
+          const group = n.dataset.group;
+          const id = n.dataset.id;
+          n.classList.remove('dimmed', 'node-selected');
+          if (id === selectedNodeId) {
+            n.classList.add('node-selected');
+          }
+          if (currentFilter === 'ordinary') {
+            if (group !== 'ordinary' && group !== 'core') n.classList.add('dimmed');
+          } else if (currentFilter === 'special') {
+            if (group !== 'special' && group !== 'core' && id !== 'ord_app' && id !== 'ord_single') n.classList.add('dimmed');
+          } else if (currentFilter === 'return') {
+            if (!['ord_inq', 'sp_sum', 'sp_abb', 'sp_most'].includes(id)) n.classList.add('dimmed');
+          }
+        });
+
+        edges.forEach(function (e) {
+          const group = e.dataset.group;
+          const isConnected = e.dataset.from === selectedNodeId || e.dataset.to === selectedNodeId;
+          e.classList.remove('dimmed');
+
+          if (currentFilter === 'ordinary') {
+            if (group !== 'ordinary' && group !== 'core') e.classList.add('dimmed');
+          } else if (currentFilter === 'special') {
+            if (group !== 'special' && group !== 'core') e.classList.add('dimmed');
+          } else if (currentFilter === 'return') {
+            if (group !== 'return') e.classList.add('dimmed');
+          }
+
+          const path = e.querySelector('path');
+          if (path) {
+            path.setAttribute('stroke-width', isConnected ? '2.8' : (group === 'return' ? '2' : '1.7'));
+          }
+        });
+      }
+
+      // ---------- 8. Select Node & Mobile Sheet ----------
+      function selectNode(nodeId, openSheetOnMobile) {
+        selectedNodeId = nodeId;
+        const node = FLOW_NODES.find(function (n) { return n.id === nodeId; });
+        if (!node) return;
+
+        document.getElementById('detailCategoryBadge').textContent = node.badge;
+        document.getElementById('detailArticle').textContent = node.article;
+        document.getElementById('detailTitle').textContent = node.title;
+        document.getElementById('detailSummary').textContent = node.summary;
+        document.getElementById('detailAuthority').textContent = node.authority;
+        document.getElementById('detailDeadline').textContent = node.deadline;
+        document.getElementById('detailCondition').textContent = node.condition;
+
+        const transBox = document.getElementById('detailTransitionBox');
+        if (node.transition) {
+          transBox.classList.remove('hidden');
+          document.getElementById('detailTransition').textContent = node.transition;
+        } else {
+          transBox.classList.add('hidden');
+        }
+
+        if (openSheetOnMobile && window.innerWidth < 1280) {
+          openMobileSheet();
+        }
+
+        applyVisualState();
+        renderMobileFlowList();
+      }
+
+      function openMobileSheet() {
+        const panel = document.getElementById('detailPanel');
+        const backdrop = document.getElementById('detailBackdrop');
+        panel.classList.remove('hidden');
+        panel.classList.add('flex', 'animate-slide-up');
+        backdrop.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeMobileSheet() {
+        const panel = document.getElementById('detailPanel');
+        const backdrop = document.getElementById('detailBackdrop');
+        panel.classList.add('hidden');
+        panel.classList.remove('flex', 'animate-slide-up');
+        backdrop.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      // ---------- 9. Filter & Tab Controls ----------
+      function updateFilterPills() {
+        document.querySelectorAll('.filter-pill').forEach(function (btn) {
+          const isActive = btn.dataset.filter === currentFilter;
+          btn.className = isActive
+            ? 'filter-pill shrink-0 min-h-[38px] px-4 py-1.5 rounded-full text-xs font-semibold bg-navy-900 text-white shadow-sm transition-all'
+            : 'filter-pill shrink-0 min-h-[38px] px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+        });
+      }
+
+      function setFilter(filter) {
+        currentFilter = filter;
+        updateFilterPills();
+        applyVisualState();
+        renderMobileFlowList();
+      }
+
+      function switchTab(tab) {
+        const flowSec = document.getElementById('tabFlow');
+        const measuresSec = document.getElementById('tabMeasures');
+        const btnFlow = document.getElementById('tabBtnFlow');
+        const btnMeasures = document.getElementById('tabBtnMeasures');
+
+        if (tab === 'flow') {
+          flowSec.classList.remove('hidden');
+          measuresSec.classList.add('hidden');
+          btnFlow.className = 'min-h-[40px] px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gold-600 text-white shadow-sm text-center';
+          btnMeasures.className = 'min-h-[40px] px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-navy-800 text-center';
+        } else {
+          flowSec.classList.add('hidden');
+          measuresSec.classList.remove('hidden');
+          btnMeasures.className = 'min-h-[40px] px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gold-600 text-white shadow-sm text-center';
+          btnFlow.className = 'min-h-[40px] px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-navy-800 text-center';
+          closeMobileSheet();
+        }
+      }
+
+      // ---------- 10. Render Coercive Measures Cards ----------
+      function renderMeasures() {
+        const grid = document.getElementById('measuresGrid');
+        if (!grid) return;
+
+        grid.innerHTML = '';
+
+        COERCIVE_MEASURES.forEach(function (m) {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl border ' + m.border + ' ' + m.bg + ' p-4 transition-all hover:shadow-md cursor-pointer select-none';
+
+          card.innerHTML =
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div>' +
+                '<span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full ' + m.badge + ' mb-1.5">第 ' + m.level + ' 級 · ' + m.article + '</span>' +
+                '<h3 class="font-bold text-navy-900 text-sm sm:text-base">' + m.name + '</h3>' +
+              '</div>' +
+              '<span class="toggle-hint text-slate-500 text-xs mt-1 shrink-0">收合 ▴</span>' +
+            '</div>' +
+            '<div class="mt-2 text-xs font-semibold text-slate-700 bg-white rounded-lg px-2.5 py-1.5 border border-slate-200/80">' +
+              '刑幅門檻：' + m.threshold +
+            '</div>' +
+            '<div class="measure-details mt-3 pt-3 border-t border-slate-200/80 space-y-2 text-xs text-slate-700 leading-relaxed">' +
+              '<p><strong>審批機關：</strong>' + m.authority + '</p>' +
+              '<p><strong>核心內容：</strong>' + m.content + '</p>' +
+              '<p class="text-rose-800 bg-white/80 p-2 rounded border border-rose-200"><strong>違反後果 / 備註：</strong>' + m.consequence + '</p>' +
+            '</div>';
+
+          card.addEventListener('click', function () {
+            const details = card.querySelector('.measure-details');
+            const hint = card.querySelector('.toggle-hint');
+            const isHidden = details.classList.toggle('hidden');
+            hint.textContent = isHidden ? '展開 ▾' : '收合 ▴';
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      // ---------- 11. Initialize on DOMContentLoaded ----------
+      document.addEventListener('DOMContentLoaded', function () {
+        // Bind Tabs
+        document.getElementById('tabBtnFlow').addEventListener('click', function () { switchTab('flow'); });
+        document.getElementById('tabBtnMeasures').addEventListener('click', function () { switchTab('measures'); });
+
+        // Bind Print Buttons
+        document.getElementById('btnPrintDesktop').addEventListener('click', function () { window.print(); });
+        document.getElementById('btnPrintMobile').addEventListener('click', function () { window.print(); });
+
+        // Bind Filter Pills
+        document.querySelectorAll('.filter-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setFilter(btn.dataset.filter);
+          });
+        });
+
+        // Bind Reset & Mobile Sheet Close
+        document.getElementById('btnResetSelection').addEventListener('click', function () {
+          currentFilter = 'all';
+          selectedNodeId = 'start';
+          updateFilterPills();
+          selectNode('start', false);
+        });
+        document.getElementById('btnCloseSheet').addEventListener('click', closeMobileSheet);
+        document.getElementById('detailBackdrop').addEventListener('click', closeMobileSheet);
+
+        // Initial Render
+        renderFlowchart();
+        renderMeasures();
+        selectNode('start', false);
+      });
+    })();
+  </script>
+</body>
+</html>
